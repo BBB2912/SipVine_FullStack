@@ -1,0 +1,43 @@
+package com.gsips.gsips_api.dto;
+
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.UUID;
+
+/**
+ * Request body for POST /api/sips/{sipId}/goals
+ * Maps to SipGoalService.addGoal(...)
+ */
+public class CreateSipGoalDTO {
+
+    @NotBlank(message = "Goal name is required.")
+    private String goalName;
+
+    // nullable — optional target
+    @DecimalMin(value = "0.0", inclusive = false,
+                message = "Target amount must be greater than 0 if specified.")
+    private BigDecimal targetAmount;
+
+    private LocalDate targetDate;
+
+    @NotNull(message = "Allocation percentage is required.")
+    @DecimalMin(value = "0.0", inclusive = false,
+                message = "Allocation % must be greater than 0.")
+    @DecimalMax(value = "100.0",
+                message = "Allocation % cannot exceed 100.")
+    private BigDecimal allocationPct;
+
+    private int sortOrder = 0;
+
+    public String getGoalName() { return goalName; }
+    public void setGoalName(String goalName) { this.goalName = goalName; }
+    public BigDecimal getTargetAmount() { return targetAmount; }
+    public void setTargetAmount(BigDecimal targetAmount) { this.targetAmount = targetAmount; }
+    public LocalDate getTargetDate() { return targetDate; }
+    public void setTargetDate(LocalDate targetDate) { this.targetDate = targetDate; }
+    public BigDecimal getAllocationPct() { return allocationPct; }
+    public void setAllocationPct(BigDecimal allocationPct) { this.allocationPct = allocationPct; }
+    public int getSortOrder() { return sortOrder; }
+    public void setSortOrder(int sortOrder) { this.sortOrder = sortOrder; }
+}
